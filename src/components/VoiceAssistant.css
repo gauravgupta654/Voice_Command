@@ -1,0 +1,179 @@
+.voice-assistant {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.voice-assistant__btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.voice-assistant__btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--text-color);
+}
+
+.voice-assistant__btn.listening {
+    color: var(--primary-color);
+    background: rgba(29, 185, 84, 0.1);
+    /* Animated glowing/shining border effect */
+    border: 2px solid transparent;
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+    background-image:
+        linear-gradient(rgba(29, 185, 84, 0.1), rgba(29, 185, 84, 0.1)),
+        linear-gradient(90deg, #ff007f, #7f00ff, #00d2ff, #3a7bd5, #ff007f);
+    background-size: 200% 200%;
+    animation: shineBorder 2s linear infinite, glowPulse 1.5s infinite;
+}
+
+@keyframes shineBorder {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 5px rgba(0, 210, 255, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(255, 0, 127, 0.8), 0 0 25px rgba(0, 210, 255, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 0 5px rgba(0, 210, 255, 0.5);
+    }
+}
+
+.voice-assistant__pulse {
+    display: none;
+    /* Removing the old pulse circle in favor of the shiny border */
+}
+
+@keyframes pulseMic {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.voice-assistant__toast {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: max-content;
+    max-width: 250px;
+    background: var(--surface-color);
+    border: 1px solid var(--primary-color);
+    color: var(--text-color);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+    animation: fadeInDown 0.3s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.voice-assistant__onboarding {
+    position: absolute;
+    right: 120%;
+    /* Stick out to the left of the mic button */
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    animation: bounceHorizontal 2s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.voice-assistant__onboarding-arrow {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 6px solid #059669;
+}
+
+@keyframes bounceHorizontal {
+
+    0%,
+    100% {
+        transform: translate(0, -50%);
+    }
+
+    50% {
+        transform: translate(-8px, -50%);
+    }
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 768px) {
+    .voice-assistant__btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+    }
+
+    .voice-assistant__toast {
+        right: -10px;
+        max-width: 200px;
+        font-size: 0.78rem;
+        padding: 8px 12px;
+    }
+
+    .voice-assistant__onboarding {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .voice-assistant__onboarding {
+        display: none;
+    }
+}

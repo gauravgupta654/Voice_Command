@@ -1,0 +1,303 @@
+/* Backdrop */
+.cart-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-normal);
+}
+
+.cart-backdrop--visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Drawer */
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    max-width: 90vw;
+    height: 100vh;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform var(--transition-normal);
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.cart-drawer--open {
+    transform: translateX(0);
+}
+
+/* Header */
+.cart-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-lg) var(--space-xl);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cart-drawer__header h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.cart-drawer__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    background: var(--gradient-button);
+    color: var(--bg-primary);
+    font-size: 0.7rem;
+    font-weight: 800;
+    border-radius: var(--radius-full);
+    padding: 0 6px;
+}
+
+.cart-drawer__close {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-glass);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    transition: all var(--transition-fast);
+}
+
+.cart-drawer__close:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--accent-red);
+}
+
+/* Empty state */
+.cart-drawer__empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-xl);
+    text-align: center;
+}
+
+.cart-drawer__empty-icon {
+    font-size: 3rem;
+}
+
+.cart-drawer__empty h4 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.cart-drawer__empty p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Items */
+.cart-drawer__items {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-md) var(--space-xl);
+}
+
+.cart-item {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border-color);
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item__image {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.cart-item__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.cart-item__name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cart-item__price {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.cart-item__controls {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+.cart-item__controls button {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.75rem;
+    transition: all var(--transition-fast);
+}
+
+.cart-item__controls button:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+}
+
+.cart-item__qty {
+    width: 30px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.cart-item__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.cart-item__subtotal {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-teal);
+}
+
+.cart-item__remove {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    transition: all var(--transition-fast);
+}
+
+.cart-item__remove:hover {
+    color: var(--accent-red);
+}
+
+/* Footer */
+.cart-drawer__footer {
+    padding: var(--space-lg) var(--space-xl);
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-primary);
+}
+
+.cart-drawer__clear {
+    width: 100%;
+    padding: 6px;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    margin-bottom: var(--space-sm);
+    transition: color var(--transition-fast);
+}
+
+.cart-drawer__clear:hover {
+    color: var(--accent-red);
+}
+
+.cart-drawer__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+}
+
+.cart-drawer__total span:first-child {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.cart-drawer__total-value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.cart-drawer__checkout {
+    width: 100%;
+    padding: 14px;
+    font-size: 0.95rem;
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 480px) {
+    .cart-drawer {
+        width: 100vw;
+        max-width: 100vw;
+    }
+
+    .cart-drawer__header {
+        padding: var(--space-md) var(--space-lg);
+    }
+
+    .cart-drawer__items {
+        padding: var(--space-sm) var(--space-lg);
+    }
+
+    .cart-drawer__footer {
+        padding: var(--space-md) var(--space-lg);
+    }
+
+    .cart-item__image {
+        width: 50px;
+        height: 50px;
+    }
+
+    .cart-item__name {
+        font-size: 0.78rem;
+    }
+
+    .cart-item__subtotal {
+        font-size: 0.82rem;
+    }
+}

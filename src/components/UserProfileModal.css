@@ -1,0 +1,339 @@
+.profile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 1050;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.profile-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 650px;
+    max-height: 85vh;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    z-index: 1060;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    animation: fadeInUp 0.4s ease-out;
+    overflow: hidden;
+}
+
+/* Header */
+.profile-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-lg);
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-modal__user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.profile-modal__user img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-teal);
+    object-fit: cover;
+}
+
+.profile-modal__user h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.profile-modal__user p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.profile-modal__close {
+    background: var(--bg-glass);
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    transition: all var(--transition-fast);
+}
+
+.profile-modal__close:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--accent-red);
+}
+
+/* Tabs */
+.profile-modal__tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.profile-tab {
+    flex: 1;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.profile-tab:hover {
+    color: var(--text-primary);
+    background: var(--bg-glass);
+}
+
+.profile-tab.active {
+    color: var(--accent-teal);
+    border-bottom-color: var(--accent-teal);
+    background: rgba(0, 212, 170, 0.05);
+}
+
+/* Content */
+.profile-modal__content {
+    padding: var(--space-lg);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.profile-section h4 {
+    margin-bottom: var(--space-md);
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+}
+
+.section-header-row h4 {
+    margin: 0;
+}
+
+.btn-edit-address {
+    background: none;
+    color: var(--accent-teal);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.no-data {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Orders */
+.profile-orders {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.profile-order-card {
+    background: var(--bg-glass);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.order-id {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.order-status {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-delivered {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--accent-green);
+}
+
+.status-processing {
+    background: rgba(59, 130, 246, 0.2);
+    color: var(--accent-blue);
+}
+
+.order-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.order-total {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Likes Grid */
+.profile-likes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-lg);
+}
+
+/* Address */
+.address-display p {
+    background: var(--bg-glass);
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+}
+
+.address-display p strong {
+    color: var(--text-muted);
+    margin-right: 6px;
+}
+
+.address-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.form-group input {
+    padding: 10px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+}
+
+.form-group input:focus {
+    border-color: var(--accent-teal);
+}
+
+.form-row {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+/* Footer */
+.profile-modal__footer {
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-tertiary);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-logout {
+    color: var(--accent-red);
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.btn-logout:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--accent-red);
+}
+
+@media(max-width: 600px) {
+    .profile-modal {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .profile-modal__header {
+        padding: var(--space-md);
+    }
+
+    .profile-modal__user img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .profile-modal__user h3 {
+        font-size: 1rem;
+    }
+
+    .profile-tab {
+        font-size: 0.78rem;
+        padding: 10px 6px;
+        gap: 4px;
+    }
+
+    .profile-modal__content {
+        padding: var(--space-md);
+    }
+
+    .profile-likes-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .order-header {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .profile-modal__footer {
+        padding: var(--space-sm) var(--space-md);
+    }
+}
